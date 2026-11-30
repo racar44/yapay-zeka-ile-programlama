@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim & SSS | Velvet Aura</title>
+  <style>
+    :root {
+      --bg-cream: #fbf9f6;
+      --primary-dark: #201217;
+      --burgundy: #3a1c24;
+      --burgundy-light: #4e2631;
+      --rose-gold: #d4af37;
+      --rose-gold-light: #e6ca65;
+      --text-main: #2b1820;
+      --text-muted: #6b565d;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--primary-dark);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--rose-gold);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-gold);
+    }
+
+    .cart-link {
+      position: relative;
+      background: var(--burgundy);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--rose-gold);
+    }
+
+    #sepet-sayac {
+      background: var(--rose-gold);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    /* İçerik Stilleri */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--burgundy);
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+    }
+
+    /* Mağaza Bilgi Kartları */
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(58, 28, 36, 0.03);
+    }
+
+    .info-card h3 {
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .info-card p {
+      font-family: sans-serif;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* İletişim ve Form Bölümü */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 4rem;
+    }
+
+    .contact-form h2 {
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #d4af3755;
+      border-radius: 4px;
+      background: var(--bg-cream);
+      font-size: 1rem;
+      outline: none;
+      font-family: sans-serif;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--rose-gold);
+    }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 0.8rem;
+      font-family: sans-serif;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .btn-submit {
+      background: var(--burgundy);
+      color: var(--rose-gold);
+      border: 1px solid var(--rose-gold);
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .success-alert {
+      background: #27ae60;
+      color: white;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      display: none;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    /* Akordeon SSS */
+    .faq-section {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 1rem;
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 0;
+      text-align: left;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--burgundy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      font-family: sans-serif;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding-bottom: 0;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 150px;
+      padding-bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: var(--bg-cream);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      margin-top: 4rem;
+    }
+
+    footer p {
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer .logo {
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">VELVET AURA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Mağaza</a></li>
+        <li><a href="contact.html">İletişim</a></li>
+        <li><a href="#" class="cart-link">Sepetim <span id="sepet-sayac">0</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Velvet Aura Deneyimi</h2>
+    
+    <div class="info-cards-grid">
+      <div class="info-card">
+        <h3>Lüks Showroom</h3>
+        <p>Nişantaşı, Abdi İpekçi Cad. No: 42 İstanbul adresindeki özel butiğimizi ziyaret edebilirsiniz.</p>
+      </div>
+      <div class="info-card">
+        <h3>Özel Danışmanlık</h3>
+        <p>Cilt tipinize en uygun özel formülleri belirlemek için uzman estetisyenlerimizle görüşün.</p>
+      </div>
+      <div class="info-card">
+        <h3>Kargo & Teslimat</h3>
+        <p>Tüm siparişleriniz özel kadife dokulu hediye kutularında güvenle kapınıza teslim edilir.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-form">
+        <h2>Bize Ulaşın</h2>
+        <div id="basari-mesaji" class="success-alert">Mesajınız başarıyla gönderilmiştir. En kısa sürede dönüş yapacağız.</div>
+        <form id="iletisim-formu" novalidate>
+          <div class="form-group">
+            <label for="adsoyad">Ad Soyad</label>
+            <input type="text" id="adsoyad" placeholder="Adınız Soyadınız">
+            <div class="error-msg" id="err-adsoyad">Lütfen adınızı ve soyadınızı giriniz.</div>
+          </div>
+          <div class="form-group">
+            <label for="eposta">E-posta Adresi</label>
+            <input type="email" id="eposta" placeholder="ornek@domain.com">
+            <div class="error-msg" id="err-eposta">Lütfen geçerli bir e-posta adresi giriniz.</div>
+          </div>
+          <div class="form-group">
+            <label for="mesaj">Mesajınız</label>
+            <textarea id="mesaj" rows="5" placeholder="Mesajınızı buraya yazın..."></textarea>
+            <div class="error-msg" id="err-mesaj">Mesaj alanı boş bırakılamaz.</div>
+          </div>
+          <button type="submit" class="btn-submit">Gönder</button>
+        </form>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; background: var(--bg-cream); padding: 2rem; border-radius: 8px; border: 1px solid rgba(212,175,55,0.2);">
+        <h3 style="color: var(--burgundy); margin-bottom: 1rem; font-size: 1.5rem;">İletişim Bilgileri</h3>
+        <p style="font-family: sans-serif; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>Telefon:</strong> +90 (212) 555 01 99</p>
+        <p style="font-family: sans-serif; color: var(--text-muted); margin-bottom: 0.5rem;"><strong>E-posta:</strong> destek@velvetaura.com</p>
+        <p style="font-family: sans-serif; color: var(--text-muted);"><strong>Çalışma Saatleri:</strong> Pzt - Cmt: 09:00 - 19:00</p>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <h2 class="section-title" style="margin-bottom: 1.5rem;">Sıkça Sorulan Sorular</h2>
+      
+      <div class="accordion-item">
+        <button class="accordion-header">Ürünleriniz vegan ve cruelty-free mi? <span>+</span></button>
+        <div class="accordion-content">
+          Evet, Velvet Aura bünyesindeki tüm cilt bakım ve makyaj ürünleri %100 vegan içeriklidir ve kesinlikle hayvanlar üzerinde test edilmemektedir.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">Siparişlerim kaç günde teslim edilir? <span>+</span></button>
+        <div class="accordion-content">
+          Siparişleriniz özenle hazırlanarak 1-3 iş günü içerisinde anlaşmalı kargo firmamıza teslim edilmektedir.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">Cilt tipime uygun ürünü nasıl seçebilirim? <span>+</span></button>
+        <div class="accordion-content">
+          Ana sayfamızdaki kategori filtrelerini kullanabilir ya da destek hattımız üzerinden uzmanlarımıza danışarak cilt tipinize en uygun rutini oluşturabilirsiniz.
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">İade ve değişim koşullarınız nelerdir? <span>+</span></button>
+        <div class="accordion-content">
+          Ambalajı açılmamış ve kullanılmamış ürünleri 14 gün içerisinde koulsuz şartsız iade edebilir veya değiştirebilirsiniz.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="index.html" class="logo">VELVET AURA</a>
+    <p>&copy; 2025 Velvet Aura Kozmetik. Tüm hakları saklıdır. Lüks Cilt Bakımı.</p>
+  </footer>
+
+  <script>
+    let sepetSayisi = localStorage.getItem('sepetSayisi') ? parseInt(localStorage.getItem('sepetSayisi')) : 0;
+    document.getElementById('sepet-sayac').textContent = sepetSayisi;
+
+    // Akordeon Mantığı
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+        
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Form Doğrulama
+    document.getElementById('iletisim-formu').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const adsoyad = document.getElementById('adsoyad').value.trim();
+      const eposta = document.getElementById('eposta').value.trim();
+      const mesaj = document.getElementById('mesaj').value.trim();
+      
+      let isValid = true;
+
+      // Ad Soyad Kontrolü
+      if (adsoyad === '') {
+        document.getElementById('err-adsoyad').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('err-adsoyad').style.display = 'none';
+      }
+
+      // E-posta Kontrolü
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(eposta)) {
+        document.getElementById('err-eposta').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('err-eposta').style.display = 'none';
+      }
+
+      // Mesaj Kontrolü
+      if (mesaj === '') {
+        document.getElementById('err-mesaj').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('err-mesaj').style.display = 'none';
+      }
+
+      if (isValid) {
+        document.getElementById('basari-mesaji').style.display = 'block';
+        document.getElementById('iletisim-formu').reset();
+        setTimeout(() => {
+          document.getElementById('basari-mesaji').style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>
