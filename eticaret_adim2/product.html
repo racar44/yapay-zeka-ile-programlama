@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Detayı | Velvet Aura</title>
+  <style>
+    :root {
+      --bg-cream: #fbf9f6;
+      --primary-dark: #201217;
+      --burgundy: #3a1c24;
+      --burgundy-light: #4e2631;
+      --rose-gold: #d4af37;
+      --rose-gold-light: #e6ca65;
+      --text-main: #2b1820;
+      --text-muted: #6b565d;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--primary-dark);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--rose-gold);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-gold);
+    }
+
+    .cart-link {
+      position: relative;
+      background: var(--burgundy);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--rose-gold);
+    }
+
+    #sepet-sayac {
+      background: var(--rose-gold);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 10px 30px rgba(58, 28, 36, 0.05);
+      align-items: center;
+    }
+
+    .product-image-box img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .product-info-box h1 {
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .category-tag {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-family: sans-serif;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .rating {
+      color: var(--rose-gold);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .current-price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--burgundy);
+    }
+
+    .old-price {
+      font-size: 1.2rem;
+      color: #999;
+      text-decoration: line-through;
+      font-family: sans-serif;
+    }
+
+    .desc {
+      font-family: sans-serif;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      font-family: sans-serif;
+    }
+
+    .features-list li {
+      padding: 0.3rem 0;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .features-list li::before {
+      content: "•";
+      color: var(--rose-gold);
+      font-size: 1.5rem;
+    }
+
+    .purchase-box {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--rose-gold);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: var(--bg-cream);
+      border: none;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--burgundy);
+      transition: var(--transition);
+    }
+
+    .qty-btn:hover {
+      background: var(--rose-gold);
+      color: var(--primary-dark);
+    }
+
+    #adet-input {
+      width: 50px;
+      text-align: center;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: var(--white);
+      font-weight: bold;
+    }
+
+    .btn-add-cart {
+      background: var(--burgundy);
+      color: var(--rose-gold);
+      border: 1px solid var(--rose-gold);
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-grow: 1;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--primary-dark);
+    }
+
+    .stock-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-family: sans-serif;
+      color: var(--text-muted);
+    }
+
+    .error-container {
+      text-align: center;
+      padding: 5rem 0;
+    }
+
+    .error-container h2 {
+      font-size: 2.5rem;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+
+    .error-container p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-family: sans-serif;
+    }
+
+    .btn-back {
+      background: var(--burgundy);
+      color: var(--rose-gold);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: var(--primary-dark);
+      color: var(--bg-cream);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      margin-top: 4rem;
+    }
+
+    footer p {
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer .logo {
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">VELVET AURA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Mağaza</a></li>
+        <li><a href="contact.html">İletişim</a></li>
+        <li><a href="cart.html" class="cart-link">Sepetim <span id="sepet-sayac">0</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container" id="ana-icerik"></main>
+
+  <footer>
+    <a href="index.html" class="logo">VELVET AURA</a>
+    <p>&copy; 2026 Velvet Aura Kozmetik. Tüm hakları saklıdır. Lüks Cilt Bakımı.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let aktifUrun = null;
+
+    async function urunDetayGetir() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const container = document.getElementById('ana-icerik');
+
+      if (!id) {
+        hataGoster(container);
+        return;
+      }
+
+      try {
+        const response = await fetch('products.json');
+        const urunler = await response.json();
+        const urun = urunler.find(u => Number(u.id) === id);
+
+        if (!urun) {
+          hataGoster(container);
+          return;
+        }
+
+        aktifUrun = urun;
+
+        container.innerHTML = `
+          <div class="product-detail-grid">
+            <div class="product-image-box">
+              <img src="${urun.gorsel}" alt="${urun.ad}">
+            </div>
+            <div class="product-info-box">
+              <span class="category-tag">${urun.kategori}</span>
+              <h1>${urun.ad}</h1>
+              <div class="rating">Puan: ${urun.puan} / 5.0 ★</div>
+              <div class="price-box">
+                <span class="current-price">₺${Number(urun.fiyat).toFixed(2)}</span>
+                <span class="old-price">₺${Number(urun.eski_fiyat).toFixed(2)}</span>
+              </div>
+              <p class="desc">${urun.kisa_aciklama}</p>
+              <ul class="features-list">
+                ${urun.ozellikler.map(o => `<li>${o}</li>`).join('')}
+              </ul>
+              <div class="purchase-box">
+                <div class="quantity-selector">
+                  <button type="button" class="qty-btn" onclick="adetSeciciDegistir(-1, ${urun.stok})">-</button>
+                  <input type="text" id="adet-input" value="1" readonly>
+                  <button type="button" class="qty-btn" onclick="adetSeciciDegistir(1, ${urun.stok})">+</button>
+                </div>
+                <button type="button" class="btn-add-cart" id="detay-sepete-ekle" ${urun.stok === 0 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>${urun.stok === 0 ? 'Tükendi' : 'Sepete Ekle'}</button>
+              </div>
+              <div class="stock-status">Stok Durumu: <strong>${urun.stok > 0 ? `${urun.stok} adet stokta` : 'Tükendi'}</strong></div>
+            </div>
+          </div>
+        `;
+
+        const ekleBtn = document.getElementById('detay-sepete-ekle');
+        if (ekleBtn && urun.stok > 0) {
+          ekleBtn.addEventListener('click', () => {
+            const secilenAdet = parseInt(document.getElementById('adet-input').value) || 1;
+            sepeteEkle({
+              id: aktifUrun.id,
+              ad: aktifUrun.ad,
+              fiyat: Number(aktifUrun.fiyat),
+              gorsel: aktifUrun.gorsel,
+              stok: Number(aktifUrun.stok)
+            }, secilenAdet);
+          });
+        }
+      } catch (error) {
+        console.error('Ürün detayları yüklenemedi:', error);
+        hataGoster(container);
+      }
+    }
+
+    function hataGoster(container) {
+      container.innerHTML = `
+        <div class="error-container">
+          <h2>Ürün Bulunamadı</h2>
+          <p>Aradığınız ürün sistemimizde mevcut değil veya kaldırılmış.</p>
+          <a href="index.html" class="btn-back">Mağazaya Dön</a>
+        </div>
+      `;
+    }
+
+    function adetSeciciDegistir(miktar, maxStok) {
+      const input = document.getElementById('adet-input');
+      let mevcutAdet = parseInt(input.value) || 1;
+      mevcutAdet += miktar;
+
+      if (mevcutAdet < 1) mevcutAdet = 1;
+      if (mevcutAdet > maxStok) {
+        mevcutAdet = maxStok;
+        toastGoster(`Maksimum stok sınırına ulaştınız (Stok: ${maxStok})`);
+      }
+
+      input.value = mevcutAdet;
+    }
+
+    urunDetayGetir();
+  </script>
+</body>
+</html>

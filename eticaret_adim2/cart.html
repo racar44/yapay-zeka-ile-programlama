@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepetim | Velvet Aura</title>
+  <style>
+    :root {
+      --bg-cream: #fbf9f6;
+      --primary-dark: #201217;
+      --burgundy: #3a1c24;
+      --burgundy-light: #4e2631;
+      --rose-gold: #d4af37;
+      --rose-gold-light: #e6ca65;
+      --text-main: #2b1820;
+      --text-muted: #6b565d;
+      --white: #ffffff;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--primary-dark);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--rose-gold);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-gold);
+    }
+
+    .cart-link {
+      position: relative;
+      background: var(--burgundy);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--rose-gold);
+    }
+
+    #sepet-sayac {
+      background: var(--rose-gold);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    /* Sepet İçerik */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .page-title {
+      font-size: 2.2rem;
+      color: var(--burgundy);
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+
+    @media(max-width: 900px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-table-box {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 5px 15px rgba(58, 28, 36, 0.03);
+      overflow-x: auto;
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cart-table th, .cart-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .cart-table th {
+      color: var(--burgundy);
+      font-size: 1.1rem;
+    }
+
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-item-info img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-cream);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      width: fit-content;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--burgundy);
+      font-size: 1rem;
+      padding: 0 0.25rem;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #a00;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .delete-btn:hover {
+      color: #d00;
+    }
+
+    /* Sepet Özeti & Kupon */
+    .cart-summary {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 5px 15px rgba(58, 28, 36, 0.03);
+      height: fit-content;
+    }
+
+    .cart-summary h3 {
+      color: var(--burgundy);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 0.5rem;
+    }
+
+    .coupon-box {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .coupon-box input {
+      flex: 1;
+      padding: 0.6rem;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+      outline: none;
+      background: var(--bg-cream);
+    }
+
+    .btn-gold {
+      background: var(--rose-gold);
+      color: var(--primary-dark);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-gold:hover {
+      background: var(--rose-gold-light);
+    }
+
+    #kupon-mesaj {
+      font-size: 0.85rem;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+      font-family: sans-serif;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+      font-family: sans-serif;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--burgundy);
+      font-family: 'Playfair Display', serif;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--burgundy);
+      color: var(--white);
+      text-decoration: none;
+      padding: 1rem;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-top: 1.5rem;
+      transition: var(--transition);
+      border: 1px solid var(--rose-gold);
+    }
+
+    .btn-checkout:hover {
+      background: var(--burgundy-light);
+      color: var(--rose-gold);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 3rem;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .empty-cart p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: var(--bg-cream);
+      padding: 3rem 2rem 1.5rem 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      color: var(--rose-gold);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: var(--text-muted);
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--rose-gold);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">VELVET AURA</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="contact.html">İletişim</a></li>
+        <li>
+          <a href="cart.html" class="cart-link">
+            Sepet <span id="sepet-sayac">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <div class="container">
+    <h1 class="page-title">Alışveriş Sepetim</h1>
+
+    <div id="sepet-icerik-alani">
+      <!-- Dinamik olarak doldurulacak -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Velvet Aura</h4>
+        <p>Lüksün ve zarafetin cildinizdeki yansıması. Saf içerikler ve eşsiz formüllerle tasarlandı.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hızlı Bağlantılar</h4>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html">İletişim & SSS</a>
+        <a href="cart.html">Sepetim</a>
+      </div>
+      <div class="footer-col">
+        <h4>İletişim</h4>
+        <p>Nişantaşı, Abdi İpekçi Cad. No:42 İstanbul</p>
+        <p>destek@velvetaura.com</p>
+        <p>+90 (212) 555 0199</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Velvet Aura. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let aktifIndirimOrani = 0; // % oran
+    let aktifIndirimTutar = 0; // Sabit TL
+
+    function guvenliFiyat(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      if (typeof val === 'string') {
+        const cleaned = val.replace(/[^\d.,-]/g, '').replace(',', '.');
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) ? num : 0;
+      }
+      return 0;
+    }
+
+    function guvenliAdet(val) {
+      const n = Math.floor(guvenliFiyat(val));
+      return n > 0 ? n : 1;
+    }
+
+    function sepetSayfasiniGuncelle() {
+      const sepet = sepetiGetir();
+      const alan = document.getElementById('sepet-icerik-alani');
+
+      if (!Array.isArray(sepet) || sepet.length === 0) {
+        alan.innerHTML = `
+          <div class="empty-cart">
+            <p>Sepetiniz şu an boş.</p>
+            <a href="index.html" class="btn-gold" style="display:inline-block; text-decoration:none;">Alışverişe Dön</a>
+          </div>
+        `;
+        return;
+      }
+
+      let tabloHTML = `
+        <div class="cart-layout">
+          <div class="cart-table-box">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Birim Fiyat</th>
+                  <th>Adet</th>
+                  <th>Toplam</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      let araToplam = 0;
+
+      sepet.forEach(item => {
+        const fiyat = guvenliFiyat(item && item.fiyat !== undefined ? item.fiyat : item && item.price);
+        const adet = guvenliAdet(item && item.adet);
+        const ad = (item && item.ad) ? String(item.ad) : 'Ürün';
+        const gorsel = (item && item.gorsel) ? String(item.gorsel) : 'https://placehold.co/60x60?text=Velvet+Aura';
+        const idJs = JSON.stringify(item ? item.id : '');
+        const satirToplam = fiyat * adet;
+        araToplam += satirToplam;
+
+        tabloHTML += `
+          <tr>
+            <td>
+              <div class="cart-item-info">
+                <img src="${gorsel}" alt="${ad}" onerror="this.src='https://placehold.co/60x60?text=Velvet+Aura'">
+                <span>${ad}</span>
+              </div>
+            </td>
+            <td>${fiyat.toFixed(2)} TL</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" onclick='adetDegistir(${idJs}, -1)'>-</button>
+                <span>${adet}</span>
+                <button type="button" class="qty-btn" onclick='adetDegistir(${idJs}, 1)'>+</button>
+              </div>
+            </td>
+            <td><strong>${satirToplam.toFixed(2)} TL</strong></td>
+            <td>
+              <button type="button" class="delete-btn" onclick='urunuSil(${idJs})'>&#10005;</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tabloHTML += `
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cart-summary">
+            <h3>Sipariş Özeti</h3>
+            <div class="coupon-box">
+              <input type="text" id="kupon-input" placeholder="İndirim Kuponu">
+              <button type="button" class="btn-gold" onclick="kuponUygula()">Uygula</button>
+            </div>
+            <div id="kupon-mesaj"></div>
+
+            <div class="summary-row">
+              <span>Ara Toplam</span>
+              <span id="summary-aratoplam">${araToplam.toFixed(2)} TL</span>
+            </div>
+            <div class="summary-row">
+              <span>İndirim Tutarı</span>
+              <span id="summary-indirim">0.00 TL</span>
+            </div>
+            <div class="summary-row">
+              <span>Kargo Ücreti</span>
+              <span id="summary-kargo">Hesaplanıyor...</span>
+            </div>
+            <div class="summary-row">
+              <span>KDV (%20)</span>
+              <span id="summary-kdv">0.00 TL</span>
+            </div>
+            <div class="summary-row total">
+              <span>Genel Toplam</span>
+              <span id="summary-genel-toplam">0.00 TL</span>
+            </div>
+
+            <a href="checkout.html" class="btn-checkout">Ödemeye Geç</a>
+          </div>
+        </div>
+      `;
+
+      alan.innerHTML = tabloHTML;
+      hesaplamalariYenile(araToplam);
+    }
+
+    function kuponUygula() {
+      const inputEl = document.getElementById('kupon-input');
+      const mesajEl = document.getElementById('kupon-mesaj');
+      const kod = inputEl ? inputEl.value.trim().toUpperCase() : '';
+
+      aktifIndirimOrani = 0;
+      aktifIndirimTutar = 0;
+
+      if (kod === 'OGRENCI20') {
+        aktifIndirimOrani = 0.20;
+        mesajEl.style.color = 'green';
+        mesajEl.textContent = 'OGRENCI20 kuponu uygulandı (%20 İndirim)!';
+      } else if (kod === 'HOSGELDIN100') {
+        aktifIndirimTutar = 100.0;
+        mesajEl.style.color = 'green';
+        mesajEl.textContent = 'HOSGELDIN100 kuponu uygulandı (100 TL İndirim)!';
+      } else {
+        mesajEl.style.color = 'red';
+        mesajEl.textContent = 'Geçersiz veya süresi dolmuş kupon kodu.';
+      }
+
+      const sepet = sepetiGetir();
+      const araToplam = sepet.reduce((toplam, item) => {
+        const fiyat = guvenliFiyat(item && item.fiyat !== undefined ? item.fiyat : item && item.price);
+        const adet = guvenliAdet(item && item.adet);
+        return toplam + (fiyat * adet);
+      }, 0);
+      hesaplamalariYenile(araToplam);
+    }
+
+    function hesaplamalariYenile(araToplam) {
+      const guvenliAra = guvenliFiyat(araToplam);
+      let indirimTutari = 0;
+
+      if (aktifIndirimOrani > 0) {
+        indirimTutari = guvenliAra * aktifIndirimOrani;
+      } else if (aktifIndirimTutar > 0) {
+        indirimTutari = Math.min(aktifIndirimTutar, guvenliAra);
+      }
+
+      const indirimliAratoplam = Math.max(0, guvenliAra - indirimTutari);
+      const kargoUcreti = (indirimliAratoplam >= 1500 || indirimliAratoplam === 0) ? 0 : 75;
+      const kdv = indirimliAratoplam * 0.20;
+      const genelToplam = indirimliAratoplam + kargoUcreti + kdv;
+
+      const aratoplamEl = document.getElementById('summary-aratoplam');
+      const indirimEl = document.getElementById('summary-indirim');
+      const kargoEl = document.getElementById('summary-kargo');
+      const kdvEl = document.getElementById('summary-kdv');
+      const genelToplamEl = document.getElementById('summary-genel-toplam');
+
+      if (aratoplamEl) aratoplamEl.textContent = guvenliAra.toFixed(2) + ' TL';
+      if (indirimEl) indirimEl.textContent = '-' + indirimTutari.toFixed(2) + ' TL';
+      if (kargoEl) kargoEl.textContent = kargoUcreti === 0 ? 'Ücretsiz' : kargoUcreti.toFixed(2) + ' TL';
+      if (kdvEl) kdvEl.textContent = kdv.toFixed(2) + ' TL';
+      if (genelToplamEl) genelToplamEl.textContent = genelToplam.toFixed(2) + ' TL';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      sepetSayfasiniGuncelle();
+    });
+  </script>
+</body>
+</html>
